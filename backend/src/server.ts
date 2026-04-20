@@ -1,1 +1,3 @@
-let x = 10;
+import { main } from "./main.js";
+
+await main()
