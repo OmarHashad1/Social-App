@@ -1,14 +1,14 @@
 import express, { Express, NextFunction, Request, Response } from "express";
 import { PORT } from "./config.js";
 import { IAppError, NotFoundException } from "./types/error.types.js";
-import { userRouter } from "./routes/user.routes.js";
+import { authRouter } from "./routes/auth.routes.js";
 export const main = async () => {
   const APP: Express = express();
   //middleware
   APP.use(express.json());
 
   //router middleware
-  APP.use("/user", userRouter);
+  APP.use("/auth", authRouter);
 
   //server
   APP.all("{/*dummy}", (req: Request, res: Response) => {
